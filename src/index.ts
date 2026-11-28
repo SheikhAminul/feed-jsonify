@@ -156,7 +156,9 @@ const feedJsonify = (feedData: string, options: FeedJsonifyOptions = {}): Jsonif
             'e.g. feedJsonify(xml, { DOMParser }) with DOMParser from "@xmldom/xmldom" or "linkedom".'
         )
     }
-    const document = new Parser().parseFromString(feedData, 'text/xml')
+    // Normalize line endings as XML 1.0 §2.11 requires; not every DOMParser (e.g. linkedom) does.
+    const xml = typeof feedData === 'string' ? feedData.replace(/\r\n?/g, '\n') : feedData
+    const document = new Parser().parseFromString(xml, 'text/xml')
     return convert(document as XmlNodeLike, !!options.attributes) as JsonifiedFeed
 }
 

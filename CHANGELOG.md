@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - CDATA sections surrounded by whitespace are now unwrapped. Previously the raw `<![CDATA[...]]>` markup was returned.
 - Entity-escaped HTML in Atom `type="html"` content and RSS descriptions is now returned as HTML (`<p>…</p>`). Previously it was returned still escaped (`&lt;p&gt;…`). Sanitize HTML before you insert it into a page.
 - Namespaced `<atom:link href="..."/>` elements now return their `href`, like `<link>`.
+- CRLF and CR line endings are now normalized to LF (XML 1.0 §2.11), so output is the same with every `DOMParser`. `linkedom` previously kept `\r`.
 - Elements named after `Object.prototype` members (`constructor`, `toString`, `__proto__`, ...) no longer throw.
 - The `JsonifiedFeed` type now matches the actual output. Values can be strings, nested objects, or arrays.
 - `xmlJsonify` accepts any DOM node (`Element` or `Document`), and its types no longer depend on the DOM type definitions (`lib.dom`).

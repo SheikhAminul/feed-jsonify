@@ -1,0 +1,2 @@
+# Use LF everywhere so test fixtures and README examples are byte-identical on every OS.
+* text=auto eol=lf

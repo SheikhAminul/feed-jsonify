@@ -55,6 +55,13 @@ for (const [parserName, DOMParser] of Object.entries(parsers)) {
 			assert.equal(json.r.b, '\n  <i>y</i>\n')
 		})
 
+		it('normalizes CRLF and CR line endings to LF', () => {
+			const crlf = fixture('rss2.xml').replace(/\r?\n/g, '\r\n')
+			assert.deepStrictEqual(jsonify(crlf), expected.rss2)
+			assert.equal(jsonify('<r><a>1\r\n2\r3</a></r>').r.a, '1\n2\n3')
+			assert.equal(jsonify('<r><a>keep&#13;this</a></r>').r.a, 'keep\rthis')
+		})
+
 		it('returns Atom type="html" content as decoded markup', () => {
 			const json = jsonify('<feed><content type="html">&lt;p&gt;Hi&lt;/p&gt;</content></feed>')
 			assert.equal(json.feed.content, '<p>Hi</p>')
