@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="style.xsl"?>
+<rss version="2.0"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+	<channel>
+		<title>Tom &amp; Jerry's Podcast</title>
+		<link>https://example.com/</link>
+		<atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml"/>
+		<description>Weekly episodes &#8212; cats, mice &amp; more.</description>
+		<language>en-us</language>
+		<itunes:image href="https://example.com/cover.jpg"/>
+		<!-- a comment that must be ignored -->
+		<item>
+			<title><![CDATA[Episode 2: <Chase> & Escape]]></title>
+			<link>https://example.com/episodes/2</link>
+			<description>
+				<![CDATA[<p>The <b>second</b> episode.</p>]]>
+			</description>
+			<dc:creator>Jerry</dc:creator>
+			<category>Comedy</category>
+			<category>Animation</category>
+			<guid isPermaLink="false">ep-2</guid>
+			<pubDate>Tue, 10 Mar 2026 09:00:00 GMT</pubDate>
+			<enclosure url="https://example.com/ep2.mp3" length="2048" type="audio/mpeg"/>
+		</item>
+		<item>
+			<title>Episode 1</title>
+			<link>https://example.com/episodes/1</link>
+			<description>&lt;p&gt;The first episode.&lt;/p&gt;</description>
+			<category>Comedy</category>
+			<guid isPermaLink="false">ep-1</guid>
+			<pubDate>Tue, 03 Mar 2026 09:00:00 GMT</pubDate>
+			<enclosure url="https://example.com/ep1.mp3" length="1024" type="audio/mpeg"/>
+		</item>
+	</channel>
+</rss>

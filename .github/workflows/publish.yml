@@ -1,0 +1,32 @@
+# Publishes to npm when a GitHub release is published (tag must be v<package.json version>).
+# Authentication: configure npm Trusted Publishing for this workflow on npmjs.com
+# (recommended, no secret needed), or add an NPM_TOKEN repository secret.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing and provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check that the release tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run lint:package
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

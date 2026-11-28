@@ -1,0 +1,38 @@
+# feed-jsonify
+
+> feed-jsonify is a small, dependency-free JavaScript/TypeScript library (npm package `feed-jsonify`, MIT license) that converts RSS 2.0, RSS 1.0 (RDF), Atom 1.0 and other XML feeds into plain JSON objects. It uses the browser's built-in DOMParser, or a DOMParser passed in by the caller (for example from `@xmldom/xmldom`, `linkedom` or `jsdom`) in Node.js, Bun and Deno. It ships ESM and CommonJS builds with TypeScript types.
+
+## Usage
+
+- Install: `npm install feed-jsonify`
+- Browser: `import { feedJsonify } from 'feed-jsonify'; const json = feedJsonify(xmlString)`
+- Node.js: `import { DOMParser } from '@xmldom/xmldom'; feedJsonify(xmlString, { DOMParser })`
+- CommonJS: `const { feedJsonify } = require('feed-jsonify')`
+- With attributes: `feedJsonify(xmlString, { attributes: true })`, then for example `item.enclosure['@url']`
+
+## API
+
+- `feedJsonify(feedData: string, options?: { DOMParser?: new () => DOMParserLike, attributes?: boolean }): JsonifiedFeed` parses an XML string and returns `{ [rootTagName]: ... }`. It throws a `TypeError` if no DOMParser is available.
+- `xmlJsonify(element: Element | Document, options?: { attributes?: boolean })` converts an already-parsed DOM node.
+- Types: `type JsonifiedValue = string | JsonifiedFeed | Array<string | JsonifiedFeed>` and `interface JsonifiedFeed { [key: string]: JsonifiedValue }`.
+
+## Conversion rules
+
+- The output has a single top-level key named after the root element: `rss`, `feed` (Atom) or `rdf:rdf` (RSS 1.0).
+- Keys are lowercased tag names with namespace prefixes kept (`pubDate` → `pubdate`, `dc:creator`).
+- An element with child elements becomes an object. A text-only element becomes a string, with entities decoded, CDATA unwrapped and whitespace kept. An empty element becomes `""`.
+- A child that appears once is a value; repeated children are an array. Normalize with `[].concat(channel.item ?? [])`.
+- An empty `<link href="..."/>` or `<atom:link href="..."/>` becomes its href string. Atom `type="html"` content becomes an HTML string.
+- Attributes are ignored unless `attributes: true` is set. Then they appear as `@name` keys (lowercased), and element text appears under `#text`.
+
+## Limitations
+
+- It does not fetch feeds, does not validate XML, and does not normalize RSS and Atom into a common schema or parse dates.
+- HTML in fields such as `description` is returned unsanitized. Sanitize it before inserting it into a page.
+
+## Links
+
+- [README](https://github.com/SheikhAminul/feed-jsonify#readme): full documentation with input/output examples
+- [npm package](https://www.npmjs.com/package/feed-jsonify)
+- [Changelog](https://github.com/SheikhAminul/feed-jsonify/blob/master/CHANGELOG.md)
+- [Source](https://github.com/SheikhAminul/feed-jsonify/blob/master/src/index.ts)

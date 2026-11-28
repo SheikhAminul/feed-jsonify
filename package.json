@@ -1,40 +1,73 @@
 {
 	"name": "feed-jsonify",
-	"version": "1.0.1",
-	"description": "Parses RSS/Atom/XML feed data and converts it into JSON format.",
-	"main": "lib/index.js",
-	"types": "lib/index.d.ts",
+	"version": "1.1.0",
+	"description": "Convert RSS, Atom and XML feeds to plain JSON objects. Tiny, zero-dependency and typed; uses the native DOMParser in browsers, or any compatible DOMParser (xmldom, linkedom) in Node.js.",
+	"type": "module",
+	"main": "./lib/cjs/index.js",
+	"module": "./lib/index.js",
+	"types": "./lib/index.d.ts",
+	"exports": {
+		".": {
+			"import": {
+				"types": "./lib/index.d.ts",
+				"default": "./lib/index.js"
+			},
+			"require": {
+				"types": "./lib/cjs/index.d.ts",
+				"default": "./lib/cjs/index.js"
+			}
+		},
+		"./lib/*": "./lib/*",
+		"./package.json": "./package.json"
+	},
+	"sideEffects": false,
+	"files": [
+		"lib",
+		"CHANGELOG.md",
+		"llms.txt"
+	],
 	"scripts": {
-		"build": "tsc"
+		"build": "node scripts/build.mjs",
+		"test": "npm run build && node --test \"test/unit/*.test.mjs\"",
+		"test:e2e": "npm run build && node --test --test-concurrency=1 \"test/e2e/*.test.mjs\"",
+		"lint:package": "npm run build && publint --strict && attw --pack .",
+		"prepack": "npm run build"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/SheikhAminul/feed-jsonify.git"
 	},
 	"keywords": [
-		"RSS",
-		"RSS to JSON",
-		"Atom",
-		"Atom to JSON",
-		"XML",
-		"XML to JSON",
-		"RSS Parser",
-		"Atom Parser",
-		"Feed Parser",
-		"XML Parser",
-		"RSS Reader",
-		"Feed Reader"
+		"rss",
+		"atom",
+		"feed",
+		"rss-parser",
+		"atom-parser",
+		"feed-parser",
+		"rss-to-json",
+		"atom-to-json",
+		"xml-to-json",
+		"xml",
+		"json",
+		"rdf",
+		"podcast",
+		"domparser",
+		"browser",
+		"typescript"
 	],
 	"author": "Sheikh Aminul <aminulfse@gmail.com>",
-	"license": "ISC",
+	"license": "MIT",
 	"bugs": {
 		"url": "https://github.com/SheikhAminul/feed-jsonify/issues"
 	},
-	"files": [
-		"lib/**/*"
-	],
 	"homepage": "https://github.com/SheikhAminul/feed-jsonify#readme",
 	"devDependencies": {
-		"typescript": "^4.8.4"
+		"@arethetypeswrong/cli": "0.18.5",
+		"@xmldom/xmldom": "0.9.12",
+		"jsdom": "31.0.1",
+		"linkedom": "0.18.15",
+		"playwright": "1.65.1",
+		"publint": "0.3.25",
+		"typescript": "7.0.2"
 	}
 }

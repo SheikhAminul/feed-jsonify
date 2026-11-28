@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+	<title type="text">Example Blog</title>
+	<link href="https://example.org/"/>
+	<link rel="self" href="https://example.org/atom.xml"/>
+	<updated>2026-03-10T09:00:00Z</updated>
+	<id>urn:uuid:60a76c80-d399-11d9-b93C-0003939e0af6</id>
+	<author>
+		<name>Ada Lovelace</name>
+	</author>
+	<entry>
+		<title>Atom-Powered Robots Run Amok</title>
+		<link href="https://example.org/2026/03/10/robots"/>
+		<id>urn:uuid:1225c695-cfb8-4ebb-aaaa-80da344efa6a</id>
+		<updated>2026-03-10T09:00:00Z</updated>
+		<summary>Some text.</summary>
+		<content type="html">&lt;p&gt;Robots &amp;amp; &lt;em&gt;more&lt;/em&gt;&lt;/p&gt;</content>
+		<category term="robots"/>
+	</entry>
+</feed>
